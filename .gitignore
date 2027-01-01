@@ -1,0 +1,16 @@
+# Secrets and local credentials
+kaggle.json
+**/kaggle.json
+.env
+.streamlit/secrets.toml
+
+# Large generated model artifact
+notebook_models.joblib
+
+# Local datasets and runtime outputs
+data/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+covid_19/
