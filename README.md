@@ -1,0 +1,2 @@
+# Covid_19_Chest_Xrays_Detector
+Covid_19_Chest_Xrays_Detector_by_CNN
