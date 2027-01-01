@@ -1,58 +1,354 @@
-# COVID-XRay AI — Chest X-Ray Detection Dashboard
+# COVID-XRay AI — Chest X-Ray Classification & Analytics
 
-Dark neon Streamlit dashboard powered by all **5 trained models from `covid_19.ipynb`** exported into `notebook_models.joblib`.  
-**Default active model:** `VGG16 + Augmentation`.
+<p align="center">
+  <img src="logo_lungs.png" alt="COVID-XRay AI lungs logo" width="110" />
+</p>
 
-## Features
+<h3 align="center">An end-to-end deep learning project for classifying chest X-ray images</h3>
 
-- **Dashboard**: Neon lungs hero header, drag-and-drop chest X-ray upload, live prediction result with confidence & 5-segment risk meter, model selector, 4 KPI cards (Accuracy, Precision, Recall, F1-Score), interactive ECharts Analytics (`Overview`, `Confusion Matrix`, `ROC Curve`, `Training History`), side Models panel with `+ Add Model`, Recent Predictions table, and Dataset Overview donut chart.
-- **Predict (Upload)**: Single or batch X-ray uploads, held-out sample test scans, live **Grad-CAM** attention heatmap overlay, **all-model consensus** comparison, and standalone HTML report downloads.
-- **Models**: Full registry for all 5 `covid_19.ipynb` models, classification reports, active-model switching, and upload support for compatible `.keras` / `.joblib` models.
-- **Analytics**: Grouped multi-metric benchmark, expanded confusion matrix, multi-class OvR ROC curves, and training vs. validation accuracy/loss curves.
-- **Dataset**: Real EDA explorer (`317` total images: `Covid: 137`, `Normal: 90`, `Viral Pneumonia: 90`), train/val/test split distribution, brightness and aspect-ratio charts, class weights, and sample gallery.
-- **Experiments**: Notebook comparison summary table (with overfitting flag) and all **15 Keras Tuner RandomSearch trials** from `cnn_tuning/covid_xray`.
-- **History**: Searchable, filterable prediction history log with CSV/JSON exports.
-- **Reports**: Downloadable benchmark CSV/JSON and per-prediction standalone HTML reports.
-- **Settings**: Configure default model, risk-level probability thresholds, Grad-CAM default, disclaimer visibility, profile display name, and `notebook_models.joblib` diagnostics.
+<p align="center">
+  <b>TensorFlow · Keras · CNN · Transfer Learning · Streamlit · Grad-CAM · EDA</b>
+</p>
 
-## Models Exported from `covid_19.ipynb`
+<p align="center">
+  <a href="https://github.com/anuragsingh7894/Covid_19_Chest_Xrays_Detector">Repository</a>
+  ·
+  <a href="https://share.streamlit.io/">Streamlit Community Cloud</a>
+</p>
 
-| Model | Role | Preprocessing | Input Size | Test Accuracy | Weighted F1 | Macro AUC | Total Params | Trainable Params |
-|---|---|---|---|---:|---:|---:|---:|---:|
-| **VGG16 + Augmentation** | **Default** | `vgg16` | 128 × 128 | 84.85% | 0.8516 | 0.9623 | 14,780,739 | 66,051 |
-| VGG16 | Fine-tuned transfer learning | `vgg16` | 128 × 128 | 80.30% | 0.8050 | 0.9754 | 14,780,739 | 7,145,475 |
-| Basic CNN | Baseline CNN | `rescale` | 128 × 128 | 87.88% | 0.8785 | 0.9743 | 7,392,707 | 7,392,707 |
-| Weighted CNN | Class-weighted CNN | `rescale` | 128 × 128 | 92.42% | 0.9251 | 0.9812 | 7,392,707 | 7,392,707 |
-| Keras-Tuned CNN | Best RandomSearch (`trial_03`) | `rescale` | 128 × 128 | 56.06% | 0.5304 | 0.7784 | 56,643 | 56,387 |
+---
 
-## Run Locally
+## Project overview
 
-```bash
-./covid_env/bin/streamlit run app.py
+COVID-XRay AI is an academic machine-learning project that explores whether deep-learning models can distinguish three chest X-ray categories: **COVID**, **Normal**, and **Viral Pneumonia**.
+
+The work covers the complete workflow: loading and exploring an image dataset, preprocessing and splitting the data, building multiple CNN approaches, evaluating their predictions, comparing models, exporting the trained models, and presenting the results through a multi-page Streamlit dashboard.
+
+> **Important:** This is an educational research demonstration, not a medical device. It must not be used to diagnose, rule out, or manage a medical condition. Any real clinical assessment requires qualified healthcare professionals and appropriate testing.
+
+## Application screenshots
+
+> Replace the placeholders below with screenshots of the running Streamlit application. Keep the image files in the `screenshots/` folder and use the same filenames, or update the paths to match your files.
+
+### 1. Main dashboard
+
+<!-- Replace with: screenshots/01-dashboard.png -->
+<p align="center">
+  <img src="screenshots/01-dashboard.png" alt="Main COVID-XRay AI dashboard" width="900" />
+</p>
+
+*Overview of the application, including X-ray upload, prediction summary, selected model, key evaluation metrics, and dashboard visualizations.*
+
+### 2. X-ray prediction and Grad-CAM
+
+<!-- Replace with: screenshots/02-prediction-gradcam.png -->
+<p align="center">
+  <img src="screenshots/02-prediction-gradcam.png" alt="X-ray prediction and Grad-CAM result" width="900" />
+</p>
+
+*Upload an X-ray, run inference, review class probabilities, and inspect the Grad-CAM attention overlay when supported by the selected model.*
+
+### 3. Model registry
+
+<!-- Replace with: screenshots/03-models.png -->
+<p align="center">
+  <img src="screenshots/03-models.png" alt="Model registry and comparison" width="900" />
+</p>
+
+*Browse the five notebook-trained models, inspect evaluation information, switch the active model, and add a compatible custom model.*
+
+### 4. Analytics
+
+<!-- Replace with: screenshots/04-analytics.png -->
+<p align="center">
+  <img src="screenshots/04-analytics.png" alt="Model analytics dashboard" width="900" />
+</p>
+
+*Compare model metrics and inspect confusion matrices, ROC curves, and training/validation history.*
+
+### 5. Dataset explorer
+
+<!-- Replace with: screenshots/05-dataset.png -->
+<p align="center">
+  <img src="screenshots/05-dataset.png" alt="Dataset exploration page" width="900" />
+</p>
+
+*Explore class distribution, dataset splits, image properties, and example X-ray images.*
+
+### 6. Experiments and hyperparameter tuning
+
+<!-- Replace with: screenshots/06-experiments.png -->
+<p align="center">
+  <img src="screenshots/06-experiments.png" alt="Experiments and Keras Tuner results" width="900" />
+</p>
+
+*Review the model comparison and Keras Tuner RandomSearch experiments.*
+
+### 7. Prediction history and reports
+
+<!-- Replace with: screenshots/07-history-reports.png -->
+<p align="center">
+  <img src="screenshots/07-history-reports.png" alt="Prediction history and reports" width="900" />
+</p>
+
+*Search prediction history and export history or evaluation reports.*
+
+### 8. Settings
+
+<!-- Replace with: screenshots/08-settings.png -->
+<p align="center">
+  <img src="screenshots/08-settings.png" alt="Application settings" width="900" />
+</p>
+
+*Configure the default model, probability thresholds, Grad-CAM preference, disclaimer visibility, profile display name, and model-bundle diagnostics.*
+
+---
+
+## Problem statement
+
+Chest X-ray images contain visual patterns that can be difficult to assess consistently without specialist interpretation. The project investigates a computer-vision workflow that classifies X-ray images into the dataset's three labels and makes model behaviour and evaluation results easier to inspect.
+
+The project goals were to:
+
+- Prepare labelled chest X-ray images for deep-learning experiments.
+- Build and compare a baseline CNN, transfer-learning models, a class-weighted CNN, and a tuned CNN.
+- Evaluate performance using more than accuracy, including precision, recall, F1-score, confusion matrices, and ROC-AUC.
+- Make the trained models accessible through an interactive interface.
+- Provide model comparison, dataset exploration, prediction history, and downloadable reports in one place.
+
+## Dataset
+
+The notebook uses the **COVID-19 Image Dataset** from Kaggle:
+
+- Dataset: [pranavraikokte/covid19-image-dataset](https://www.kaggle.com/datasets/pranavraikokte/covid19-image-dataset)
+- Classes: `Covid`, `Normal`, and `Viral Pneumonia`
+- Image input size used in the notebook: **128 × 128 × 3**
+
+The dashboard's embedded dataset summary reports **317 images** in total:
+
+| Class | Images |
+|---|---:|
+| COVID | 137 |
+| Normal | 90 |
+| Viral Pneumonia | 90 |
+| **Total** | **317** |
+
+The notebook obtains the dataset through the Kaggle API and reads images from the dataset's folder structure. It explores sample images and class counts, then prepares training, validation, and test data.
+
+## What I built
+
+### 1. Data loading and preprocessing
+
+- Downloaded the Kaggle dataset using the Kaggle API.
+- Loaded images and their folder-based labels.
+- Resized images to a consistent **128 × 128** input size.
+- Normalized pixel values for CNN training.
+- Created training, validation, and test datasets.
+- Visualized example images and class counts.
+
+### 2. Model development
+
+I trained five model variants and exported them together so the application can compare them without retraining at startup.
+
+| Model | Approach | Test accuracy | Weighted F1 | Macro ROC-AUC |
+|---|---|---:|---:|---:|
+| Basic CNN | Convolutional neural network baseline | 87.88% | 0.8785 | 0.9743 |
+| VGG16 | Transfer learning / fine-tuning | 80.30% | 0.8050 | 0.9754 |
+| VGG16 + Augmentation | VGG16 with data augmentation | 84.85% | 0.8516 | 0.9623 |
+| Weighted CNN | CNN trained with class weights | **92.42%** | **0.9251** | **0.9812** |
+| Keras-Tuned CNN | Best model from RandomSearch | 56.06% | 0.5304 | 0.7784 |
+
+*Values above are the evaluation figures recorded in the repository's existing README/model bundle. They are dataset-specific results, not evidence of clinical performance. The model ranking can differ depending on the metric used.*
+
+The default application model is **VGG16 + Augmentation**. The highest listed test accuracy in this experiment is from the **Weighted CNN**. The app lets the user select among all five models rather than assuming one metric tells the whole story.
+
+### 3. Training controls and tuning
+
+The notebook includes training practices such as:
+
+- Early stopping with best-weight restoration.
+- Data augmentation for the VGG16 augmentation experiment.
+- Class weights computed from the training-label distribution.
+- Keras Tuner `RandomSearch` with up to **15 trials**.
+- Search over CNN depth, filter counts, dense units, dropout, augmentation, optimizer, and learning rate.
+- Learning-rate reduction on validation-loss plateaus for the tuning search.
+
+### 4. Model evaluation
+
+The evaluation/export workflow records:
+
+- Test accuracy.
+- Weighted precision, recall, and F1-score.
+- Macro one-vs-rest ROC-AUC.
+- Confusion matrix and per-class classification report.
+- ROC curve data for each class.
+- Training and validation accuracy/loss history.
+- Test-set image count.
+
+### 5. Model export and inference
+
+The notebook exports the five already-trained Keras models into a single `notebook_models.joblib` bundle. The bundle includes model bytes and evaluation metadata, so the Streamlit application can load the saved models and associated reports instead of training them each time it starts.
+
+The app's model utilities handle bundle loading, model resolution, image preprocessing, prediction, probability calculation, Grad-CAM overlays, model comparison, and report/history serialization.
+
+### 6. Streamlit application
+
+The Streamlit application is organized into nine navigation sections:
+
+| Section | What it provides |
+|---|---|
+| Dashboard | X-ray upload, prediction summary, model selection, KPI cards, recent predictions, and dataset overview |
+| Predict (Upload) | Single/batch image prediction, held-out sample tests, Grad-CAM, model consensus, and HTML report downloads |
+| Models | Five-model registry, model metrics, active-model switching, and compatible custom model upload |
+| Analytics | Model metric comparison, confusion matrices, ROC curves, and training-history charts |
+| Dataset | Class counts, split distribution, image-property charts, class weights, and sample gallery |
+| Experiments | Model comparison and Keras Tuner trial results |
+| History | Searchable prediction log with CSV/JSON exports |
+| Reports | Downloadable evaluation benchmarks and individual prediction HTML reports |
+| Settings | Default model and inference/display preferences |
+
+The interface uses separate modules for the application, model utilities, chart configurations, and visual styling: `app.py`, `model_utils.py`, `charts.py`, and `ui_styles.py`.
+
+## Challenges faced and how I addressed them
+
+The table below distinguishes implementation decisions visible in the notebook/repository from deployment considerations. It does not claim undocumented debugging incidents.
+
+| Challenge | How the project addresses it |
+|---|---|
+| Different image dimensions and pixel ranges | Images are resized to a common 128 × 128 input shape and pixel values are normalized for model training. |
+| Limited dataset size and class imbalance | I explored class counts, applied augmentation in one experiment, and trained a class-weighted CNN using weights computed from training labels. |
+| Choosing an appropriate architecture | I compared a basic CNN with VGG16 transfer learning, an augmented VGG16 variant, a weighted CNN, and a Keras-Tuned CNN. |
+| Avoiding reliance on accuracy alone | I recorded weighted precision/recall/F1, macro ROC-AUC, confusion matrices, per-class reports, and ROC curves. |
+| Hyperparameter selection | I used Keras Tuner RandomSearch and training callbacks to explore model configurations and control training. |
+| Serving several trained models in one application | I exported the five trained models and their evaluation metadata into a versioned Joblib bundle, then added model-loading and model-selection utilities. |
+| Making model output understandable | The app shows class probabilities, a risk-style visual indicator, model information, analytics, and Grad-CAM overlays where supported. |
+| Keeping the interface maintainable | I separated UI styling, charts, model/inference utilities, and page orchestration into individual Python modules. |
+| Large model artifact and GitHub hosting | The bundled model file is approximately 158 MB according to the repository's deployment note, above GitHub's normal 100 MB single-file push limit. Use Git LFS or external artifact hosting and download the bundle at app startup; see the deployment section below. |
+
+### Notes on model performance
+
+The Keras-Tuned CNN did not perform as well as the other tested architectures in the recorded comparison. This is an important experimental result: hyperparameter tuning does not guarantee an improvement, especially with a small dataset and a limited search budget.
+
+The class-weighted CNN achieved the highest reported accuracy and weighted F1 in this experiment, while the VGG16 model variants achieved high macro ROC-AUC values. These metrics describe performance only on the notebook's held-out test split. They should not be generalized to other hospitals, scanners, patient populations, or clinical settings.
+
+## Technology stack
+
+| Area | Tools |
+|---|---|
+| Language | Python |
+| Deep learning | TensorFlow, Keras |
+| Computer vision / image handling | OpenCV (notebook), Pillow |
+| Data processing | NumPy, Pandas |
+| Visualization | Matplotlib, Streamlit charts / ECharts-based options |
+| Model tuning | Keras Tuner |
+| Evaluation | scikit-learn |
+| Model packaging | Joblib |
+| Web application | Streamlit |
+
+## Repository structure
+
+```text
+Covid_19_Chest_Xrays_Detector/
+├── app.py                       # Streamlit app and page navigation
+├── charts.py                    # Analytics chart configurations
+├── covid_19.ipynb               # Data preparation, training and evaluation notebook
+├── export_notebook_models.py    # Export notebook-trained model bundle
+├── model_utils.py               # Model loading, prediction, Grad-CAM and reports
+├── ui_styles.py                 # Dashboard styling and reusable UI components
+├── requirements.txt             # Python dependencies
+├── notebook_models.joblib       # Exported model bundle (large artifact; host separately)
+├── hero_banner.jpg               # Dashboard visual asset
+├── logo_lungs.png                # Application logo
+├── neural_net_icon.png           # UI icon
+└── screenshots/                  # Add screenshots of the Streamlit app here
 ```
 
-To re-export `notebook_models.joblib` from scratch using the exact `covid_19.ipynb` architectures:
+## Run locally
+
+### 1. Clone the repository
 
 ```bash
-./covid_env/bin/python export_notebook_models.py
+git clone https://github.com/anuragsingh7894/Covid_19_Chest_Xrays_Detector.git
+cd Covid_19_Chest_Xrays_Detector
 ```
 
-## Deploying to Streamlit Community Cloud
+### 2. Create and activate a virtual environment
 
-> **Important GitHub file-size note:** `notebook_models.joblib` is **157.96 MB** (after stripping unused optimizer state), which exceeds GitHub's standard 100 MB per-file push limit.
-
-Use **Git LFS** before pushing to GitHub:
+**Linux / WSL**
 
 ```bash
-git lfs install
-git lfs track "notebook_models.joblib"
-git add .gitattributes notebook_models.joblib app.py model_utils.py ui_styles.py charts.py requirements.txt .streamlit/ assets/ README.md
-git commit -m "Add COVID-XRay AI Streamlit dashboard and trained models"
-git push
+python3 -m venv covid_19
+source covid_19/bin/activate
 ```
 
-Then connect the repository on [Streamlit Community Cloud](https://share.streamlit.io/) with main file path `app.py`. The app does **not** require uploading the raw `data/Covid19-dataset` folder — all EDA statistics, evaluation reports, Keras Tuner trials, and 6 held-out sample X-ray thumbnails are embedded inside `notebook_models.joblib`.
+**Windows PowerShell**
 
-## Disclaimer
+```powershell
+python -m venv covid_19
+.\covid_19\Scripts\Activate.ps1
+```
 
-This application is an **academic research demonstration** trained on a 317-image Kaggle chest X-ray dataset (`covid_19.ipynb`). It is **not** a medical device and must not be used for clinical diagnosis without qualified radiological review.
+### 3. Install dependencies
+
+```bash
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+### 4. Provide the model bundle
+
+The app expects the exported bundle at the path configured by `BUNDLE_PATH` in `model_utils.py` (by default, `notebook_models.joblib` in the project directory).
+
+Generate it from a notebook runtime after the notebook's training cells have completed:
+
+```bash
+python export_notebook_models.py
+```
+
+The exporter relies on trained model objects and evaluation variables created by the notebook workflow. It is not a standalone script that trains the models from scratch.
+
+If the model bundle is stored outside the repository, download it into the project directory before starting Streamlit.
+
+### 5. Start the dashboard
+
+```bash
+streamlit run app.py
+```
+
+## Deploying on Streamlit Community Cloud
+
+The application code and model artifact have different hosting needs. The repository's model bundle is approximately 158 MB, which is larger than GitHub's normal 100 MB single-file push limit. Do not try to upload it as an ordinary Git file.
+
+Recommended options:
+
+1. **Git LFS:** Track `notebook_models.joblib` with Git LFS. Check the current GitHub LFS storage and bandwidth allowance for your account/plan before choosing this route.
+2. **External model storage:** Store the bundle in a file/object storage service and configure the Streamlit app to download it at startup using a secret URL or authenticated access token. Keep credentials in Streamlit secrets, never in source code.
+3. **Release assets:** GitHub Releases can be useful for downloadable build artifacts, but do not assume a release asset bypasses GitHub's repository file-size and release asset limits. Confirm the current limit and ensure the app can download the asset at runtime.
+
+For Streamlit Community Cloud, connect this repository and set `app.py` as the main file. Configure any external model-download credentials in the app's Secrets settings. The raw dataset is not required at runtime for the embedded summaries and held-out sample data included in the bundle.
+
+## Future improvements
+
+- Evaluate on a larger, independent, and clinically curated dataset.
+- Add patient-level and external validation where appropriate.
+- Improve reproducibility with fixed split definitions, random seeds, and recorded experiment configurations.
+- Add calibration and class-specific sensitivity/specificity analysis.
+- Profile CPU/RAM usage and reduce cold-start time for hosted inference.
+- Add automated tests for image preprocessing, bundle validation, and prediction outputs.
+- Clearly version model artifacts and document the source and evaluation split for every released model.
+
+## Learning outcomes
+
+Through this project, I practised an end-to-end computer-vision workflow: preparing image data, training CNN and transfer-learning models, addressing class imbalance, running hyperparameter search, evaluating multiclass predictions, packaging trained models, and building a Streamlit interface around model inference and analytics.
+
+## Acknowledgements
+
+- Dataset: [COVID-19 Image Dataset on Kaggle](https://www.kaggle.com/datasets/pranavraikokte/covid19-image-dataset)
+- Deep-learning framework: [TensorFlow](https://www.tensorflow.org/) and [Keras](https://keras.io/)
+- Application framework: [Streamlit](https://streamlit.io/)
+
+---
+
+<p align="center">
+  Built as an educational deep-learning and Streamlit project by <a href="https://github.com/anuragsingh7894">Anurag Singh</a>.
+</p>
