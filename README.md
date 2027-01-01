@@ -257,19 +257,27 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-### 4. Provide the model bundle
+### 4. Prepare the model bundle
 
-The app expects the exported bundle at the path configured by `BUNDLE_PATH` in `model_utils.py` (by default, `notebook_models.joblib` in the project directory).
+The app expects `notebook_models.joblib` in the project directory by default, as configured by `BUNDLE_PATH` in `model_utils.py`. This generated model artifact is intentionally excluded from Git by `.gitignore`.
 
-Generate it from a notebook runtime after the notebook's training cells have completed:
+There are two ways to create it:
+
+**Option A — export the models from your notebook session**
+
+Run the notebook through its final model-export cell (cell 47). This path packages the model objects already trained in that notebook session. It requires the notebook variables and trained model objects to exist in the active runtime.
+
+**Option B — use the standalone exporter**
+
+Prepare the Kaggle dataset at `data/Covid19-dataset/` with the expected `train/` and `test/` class folders. Also make sure the saved Keras Tuner trial files exist under `cnn_tuning/covid_xray/trial_*/trial.json`. Then run:
 
 ```bash
 python export_notebook_models.py
 ```
 
-The exporter relies on trained model objects and evaluation variables created by the notebook workflow. It is not a standalone script that trains the models from scratch.
+**Important difference:** `export_notebook_models.py` rebuilds and trains the five model variants itself, then packages their weights and evaluation metadata. It does not load the already-trained model objects from an open notebook session. Because it trains again, its scores and resulting model bundle can differ from the notebook's recorded run.
 
-If the model bundle is stored outside the repository, download it into the project directory before starting Streamlit.
+If the model bundle is hosted outside the repository, download it into the project directory before starting Streamlit. Do not commit the generated bundle as a regular Git file.
 
 ### 5. Start the dashboard
 
