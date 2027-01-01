@@ -32,75 +32,35 @@ The work covers the complete workflow: loading and exploring an image dataset, p
 
 ### 1. Main dashboard
 
-<!-- Replace with: screenshots/01-dashboard.png -->
-<p align="center">
-  <img src="screenshots/01-dashboard.png" alt="Main COVID-XRay AI dashboard" width="900" />
-</p>
-
-*Overview of the application, including X-ray upload, prediction summary, selected model, key evaluation metrics, and dashboard visualizations.*
+<!-- Add screenshot here: `screenshots/01-dashboard.png` -->\n\n> **Screenshot pending:** Add `screenshots/01-dashboard.png` to display the main dashboard view.\n\n*Overview of the application, including X-ray upload, prediction summary, selected model, key evaluation metrics, and dashboard visualizations.*
 
 ### 2. X-ray prediction and Grad-CAM
 
-<!-- Replace with: screenshots/02-prediction-gradcam.png -->
-<p align="center">
-  <img src="screenshots/02-prediction-gradcam.png" alt="X-ray prediction and Grad-CAM result" width="900" />
-</p>
-
-*Upload an X-ray, run inference, review class probabilities, and inspect the Grad-CAM attention overlay when supported by the selected model.*
+<!-- Add screenshot here: `screenshots/02-prediction-gradcam.png` -->\n\n> **Screenshot pending:** Add `screenshots/02-prediction-gradcam.png` to display the x-ray prediction and grad-cam view.\n\n*Upload an X-ray, run inference, review class probabilities, and inspect the Grad-CAM attention overlay when supported by the selected model.*
 
 ### 3. Model registry
 
-<!-- Replace with: screenshots/03-models.png -->
-<p align="center">
-  <img src="screenshots/03-models.png" alt="Model registry and comparison" width="900" />
-</p>
-
-*Browse the five notebook-trained models, inspect evaluation information, switch the active model, and add a compatible custom model.*
+<!-- Add screenshot here: `screenshots/03-models.png` -->\n\n> **Screenshot pending:** Add `screenshots/03-models.png` to display the model registry view.\n\n*Browse the five notebook-trained models, inspect evaluation information, switch the active model, and add a compatible custom model.*
 
 ### 4. Analytics
 
-<!-- Replace with: screenshots/04-analytics.png -->
-<p align="center">
-  <img src="screenshots/04-analytics.png" alt="Model analytics dashboard" width="900" />
-</p>
-
-*Compare model metrics and inspect confusion matrices, ROC curves, and training/validation history.*
+<!-- Add screenshot here: `screenshots/04-analytics.png` -->\n\n> **Screenshot pending:** Add `screenshots/04-analytics.png` to display the analytics view.\n\n*Compare model metrics and inspect confusion matrices, ROC curves, and training/validation history.*
 
 ### 5. Dataset explorer
 
-<!-- Replace with: screenshots/05-dataset.png -->
-<p align="center">
-  <img src="screenshots/05-dataset.png" alt="Dataset exploration page" width="900" />
-</p>
-
-*Explore class distribution, dataset splits, image properties, and example X-ray images.*
+<!-- Add screenshot here: `screenshots/05-dataset.png` -->\n\n> **Screenshot pending:** Add `screenshots/05-dataset.png` to display the dataset explorer view.\n\n*Explore class distribution, dataset splits, image properties, and example X-ray images.*
 
 ### 6. Experiments and hyperparameter tuning
 
-<!-- Replace with: screenshots/06-experiments.png -->
-<p align="center">
-  <img src="screenshots/06-experiments.png" alt="Experiments and Keras Tuner results" width="900" />
-</p>
-
-*Review the model comparison and Keras Tuner RandomSearch experiments.*
+<!-- Add screenshot here: `screenshots/06-experiments.png` -->\n\n> **Screenshot pending:** Add `screenshots/06-experiments.png` to display the experiments and hyperparameter tuning view.\n\n*Review the model comparison and Keras Tuner RandomSearch experiments.*
 
 ### 7. Prediction history and reports
 
-<!-- Replace with: screenshots/07-history-reports.png -->
-<p align="center">
-  <img src="screenshots/07-history-reports.png" alt="Prediction history and reports" width="900" />
-</p>
-
-*Search prediction history and export history or evaluation reports.*
+<!-- Add screenshot here: `screenshots/07-history-reports.png` -->\n\n> **Screenshot pending:** Add `screenshots/07-history-reports.png` to display the prediction history and reports view.\n\n*Search prediction history and export history or evaluation reports.*
 
 ### 8. Settings
 
-<!-- Replace with: screenshots/08-settings.png -->
-<p align="center">
-  <img src="screenshots/08-settings.png" alt="Application settings" width="900" />
-</p>
-
-*Configure the default model, probability thresholds, Grad-CAM preference, disclaimer visibility, profile display name, and model-bundle diagnostics.*
+<!-- Add screenshot here: `screenshots/08-settings.png` -->\n\n> **Screenshot pending:** Add `screenshots/08-settings.png` to display the settings view.\n\n*Configure the default model, probability thresholds, Grad-CAM preference, disclaimer visibility, profile display name, and model-bundle diagnostics.*
 
 ---
 
