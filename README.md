@@ -112,15 +112,17 @@ I trained five model variants and exported them together so the application can 
 
 | Model | Approach | Test accuracy | Weighted F1 | Macro ROC-AUC |
 |---|---|---:|---:|---:|
-| Basic CNN | Convolutional neural network baseline | 87.88% | 0.8785 | 0.9743 |
-| VGG16 | Transfer learning / fine-tuning | 80.30% | 0.8050 | 0.9754 |
-| VGG16 + Augmentation | VGG16 with data augmentation | 84.85% | 0.8516 | 0.9623 |
-| Weighted CNN | CNN trained with class weights | **92.42%** | **0.9251** | **0.9812** |
-| Keras-Tuned CNN | Best model from RandomSearch | 56.06% | 0.5304 | 0.7784 |
+| Basic CNN | Convolutional neural network baseline | 90.91% | 0.9083 | 0.9793 |
+| VGG16 | Transfer learning / fine-tuning | **92.42%** | **0.9242** | **0.9844** |
+| VGG16 + Augmentation | VGG16 with data augmentation | 84.85% | 0.8509 | 0.9544 |
+| Weighted CNN | CNN trained with class weights | 89.39% | 0.8939 | 0.9833 |
+| Keras-Tuned CNN | Best configuration from the RandomSearch run | 30.30% | 0.1409 | Not recorded in the notebook output |
 
-*Values above are the evaluation figures recorded in the repository's existing README/model bundle. They are dataset-specific results, not evidence of clinical performance. The model ranking can differ depending on the metric used.*
+**Best model in the notebook comparison: VGG16**, with 92.42% test accuracy and 0.9242 weighted F1 on the 66-image held-out test set. The Streamlit app's configured default is nevertheless **VGG16 + Augmentation**, so the dashboard default and the notebook's highest-scoring model are not the same.
 
-The default application model is **VGG16 + Augmentation**. The highest listed test accuracy in this experiment is from the **Weighted CNN**. The app lets the user select among all five models rather than assuming one metric tells the whole story.
+**Notebook consistency note:** The direct Basic CNN classification report in cell 38 records 90.91% test accuracy. The later comparison table in cell 44 displays 84.85% for that row because it uses the `test_accuracy` variable rather than the Basic CNN's separately evaluated accuracy. The README reports the direct classification-report result and documents this mismatch rather than silently treating the two values as equivalent.
+
+These values describe this notebook run and its small held-out split only. They are not evidence of clinical performance and should not be interpreted as expected accuracy on new data.
 
 ### 3. Training controls and tuning
 
@@ -187,9 +189,9 @@ The table below distinguishes implementation decisions visible in the notebook/r
 
 ### Notes on model performance
 
-The Keras-Tuned CNN did not perform as well as the other tested architectures in the recorded comparison. This is an important experimental result: hyperparameter tuning does not guarantee an improvement, especially with a small dataset and a limited search budget.
+The Keras-Tuned CNN did not perform as well as the other tested architectures in this run. This is an important experimental result: hyperparameter tuning does not guarantee an improvement, especially with a small dataset and a limited search budget.
 
-The class-weighted CNN achieved the highest reported accuracy and weighted F1 in this experiment, while the VGG16 model variants achieved high macro ROC-AUC values. These metrics describe performance only on the notebook's held-out test split. They should not be generalized to other hospitals, scanners, patient populations, or clinical settings.
+VGG16 was the strongest model in the notebook's final comparison, with 92.42% test accuracy, 0.9242 weighted F1, and 0.9844 macro ROC-AUC. The Weighted CNN reached 0.9833 macro ROC-AUC but did not exceed VGG16's recorded accuracy or weighted F1. These metrics describe performance only on the notebook's held-out test split. They should not be generalized to other hospitals, scanners, patient populations, or clinical settings.
 
 ## Technology stack
 
